@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found | Aalap Harathi Madan</title>
+    <style>
+      body { margin: 0; min-height: 100dvh; display: grid; align-content: center; padding: 1.5rem; background: #091729; color: #f3f6fa; font: 1.125rem/1.6 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+      main { max-width: 40rem; margin: 0 auto; width: 100%; }
+      h1 { font-size: clamp(2.25rem, 7vw, 3.75rem); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 1rem; text-wrap: balance; }
+      p { color: #b3c0d0; margin: 0 0 2rem; }
+      a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; border-radius: 0.5rem; background: #5fd3c6; color: #06221f; font-weight: 600; text-decoration: none; }
+      a:focus-visible { outline: 2px solid #5fd3c6; outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>This page does not exist</h1>
+      <p>The address may have changed, or the link may be incomplete.</p>
+      <a id="home" href="/">Go to the home page</a>
+    </main>
+    <script>
+      // On a project site (name.github.io/repository/) the home page is one folder down.
+      var folder = '/' + location.pathname.split('/')[1] + '/'
+      if (folder !== '//') {
+        fetch(folder + 'favicon.svg', { method: 'HEAD' })
+          .then(function (response) {
+            if (response.ok) document.getElementById('home').href = folder
+          })
+          .catch(function () {})
+      }
+    </script>
+  </body>
+</html>
